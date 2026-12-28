@@ -59,6 +59,15 @@ describe('AlbumView.vue', () => {
 		}
 	})
 
+	it('Shows edition details with only the original publication date', () => {
+		expect(wrapper.vm.hasDateOrIsbn).toBeFalsy()
+		wrapper.vm.album.originalPublicationDate = '1980-02-29'
+		expect(wrapper.vm.hasDateOrIsbn).toBeTruthy()
+		expect(wrapper.vm.originalPublicationDate).toEqual(new Date(1980, 1, 29))
+		wrapper.vm.album.originalPublicationDate = null
+		expect(wrapper.vm.hasDateOrIsbn).toBeFalsy()
+	})
+
 	it('Check if there are prices', () => {
 		expect(wrapper.vm.hasPrices).toBeFalsy()
 

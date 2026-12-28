@@ -209,6 +209,7 @@ class Demyo2ExporterIT extends AbstractServiceTest {
 				.hasAttribute("number", "1.0")
 				.hasAttribute("number_suffix", "ré")
 				.hasAttribute("title", "L'Ivoire du Magohamoth")
+				.hasAttribute("original_publication", "1980-02-29")
 				.hasAttribute("first_edition", "1994-10-01")
 				.hasAttribute("this_edition", "1996-10-01")
 				.hasAttribute("wishlist", false)

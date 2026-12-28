@@ -147,6 +147,10 @@ public class Album extends AbstractPricedModel<AlbumPrice, Album> implements Tax
 	@JoinColumn(name = "collection_id")
 	private Collection collection;
 
+	/** The date of original publication. */
+	@Column(name = "original_publication")
+	private Date originalPublicationDate;
+
 	/** The date of first edition. */
 	@Column(name = "first_edition")
 	private Date firstEditionDate;
@@ -526,6 +530,24 @@ public class Album extends AbstractPricedModel<AlbumPrice, Album> implements Tax
 	 */
 	public void setCollection(Collection collection) {
 		this.collection = collection;
+	}
+
+	/**
+	 * Gets the date of original publication.
+	 *
+	 * @return the date of original publication
+	 */
+	public Date getOriginalPublicationDate() {
+		return originalPublicationDate;
+	}
+
+	/**
+	 * Sets the date of original publication.
+	 *
+	 * @param originalPublicationDate the new date of original publication
+	 */
+	public void setOriginalPublicationDate(Date originalPublicationDate) {
+		this.originalPublicationDate = originalPublicationDate;
 	}
 
 	/**
