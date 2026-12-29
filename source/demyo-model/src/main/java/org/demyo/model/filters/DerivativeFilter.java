@@ -2,18 +2,35 @@ package org.demyo.model.filters;
 
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.BooleanExpression;
+import com.querydsl.jpa.JPAExpressions;
+import com.querydsl.jpa.JPQLQuery;
 
 import org.demyo.model.Album;
 import org.demyo.model.Derivative;
 import org.demyo.model.DerivativeSource;
 import org.demyo.model.DerivativeType;
+import org.demyo.model.QAlbum;
 import org.demyo.model.QDerivative;
+import org.demyo.model.QSeries;
 import org.demyo.model.Series;
+import org.demyo.model.Universe;
 
 /**
  * An {@link IModelFilter} for {@link Derivative}s.
  */
 public class DerivativeFilter extends AbstractModelFilter {
+	/**
+	 * Creates a filter for the Derivatives of all Albums and Series in a {@link Universe}.
+	 *
+	 * @param modelId The internal ID of the {@link Universe}.
+	 * @return the filter instance
+	 */
+	public static DerivativeFilter forUniverse(long modelId) {
+		DerivativeFilter filter = new DerivativeFilter();
+		filter.universe = modelId;
+		return filter;
+	}
+
 	/**
 	 * Factory method that creates a filter based on the {@link Series} internal ID.
 	 *
@@ -74,6 +91,8 @@ public class DerivativeFilter extends AbstractModelFilter {
 		return filter;
 	}
 
+	/** The internal ID of the {@link Universe}. */
+	private Long universe;
 	/** The internal ID of the {@link Series}. */
 	private Long series;
 	/** The internal ID of the {@link Album}. */
@@ -89,6 +108,16 @@ public class DerivativeFilter extends AbstractModelFilter {
 	public Predicate toPredicate() {
 		BooleanExpression e = null;
 
+		if (universe != null) {
+			// Both associations are optional. Implicit inner joins would exclude one-shots and Series-only entries.
+			QSeries s = QSeries.series;
+			QAlbum a = QAlbum.album;
+			JPQLQuery<Long> seriesIds = JPAExpressions.select(s.id).from(s).where(s.universe.id.eq(universe));
+			JPQLQuery<Long> albumIds = JPAExpressions.select(a.id).from(a)
+					.where(a.universe.id.eq(universe).or(a.series.id.in(seriesIds)));
+			e = combine(e, QDerivative.derivative.series.id.in(seriesIds)
+					.or(QDerivative.derivative.album.id.in(albumIds)));
+		}
 		if (series != null) {
 			e = combine(e, QDerivative.derivative.series.id.eq(series));
 		}
@@ -107,6 +136,15 @@ public class DerivativeFilter extends AbstractModelFilter {
 		}
 
 		return e;
+	}
+
+	/**
+	 * Sets the internal ID of the {@link Universe}.
+	 *
+	 * @param universe the new internal ID of the {@link Universe}
+	 */
+	public void setUniverse(Long universe) {
+		this.universe = universe;
 	}
 
 	/**

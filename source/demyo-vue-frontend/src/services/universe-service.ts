@@ -23,6 +23,14 @@ class UniverseService extends AbstractModelService<Universe> {
 	}
 
 	/**
+	 * Counts the Derivatives of the Albums and Series in a Universe.
+	 * @param id The Universe ID
+	 */
+	async countDerivatives(id: number): Promise<number> {
+		return axiosGet(`universes/${id}/derivatives/count`, -1)
+	}
+
+	/**
 	 * Saves / Commits the images uploaded through FilePond to the current Universe.
 	 *
 	 * @param modelId The Album ID.

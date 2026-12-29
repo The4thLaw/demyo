@@ -1,6 +1,15 @@
 <template>
 	<div>
+		<v-container v-if="filter?.universe" class="py-0">
+			<v-btn
+				:to="{ name: 'UniverseView', params: { id: filter.universe } }"
+				prepend-icon="mdi-arrow-left" variant="text" min-height="44"
+			>
+				{{ $t('page.Universe.back') }}
+			</v-btn>
+		</v-container>
 		<GalleryIndex
+			:key="filter?.universe"
 			:items="derivatives" :keyboard-navigation="true"
 			image-path="mainImage" @page-change="scrollToTop"
 		>
@@ -39,7 +48,7 @@ useHead({
 const uiStore = useUiStore()
 const route = useRoute()
 
-const filter = computed(() => retrieveFilter(route))
+const filter = computed(() => retrieveFilter<DerivativeFilter>(route))
 
 const derivatives = ref([] as Derivative[])
 

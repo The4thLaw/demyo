@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataset>
+	<!-- Blame! (universe 18): both links, series only, standalone album, album in the series. -->
+	<DERIVATIVES ID="9001" SERIES_ID="132" ALBUM_ID="631" DERIVATIVE_TYPE_ID="1"/>
+	<DERIVATIVES ID="9002" SERIES_ID="132" DERIVATIVE_TYPE_ID="1"/>
+	<DERIVATIVES ID="9003" ALBUM_ID="1128" DERIVATIVE_TYPE_ID="2"/>
+	<DERIVATIVES ID="9004" ALBUM_ID="925" DERIVATIVE_TYPE_ID="2"/>
+</dataset>

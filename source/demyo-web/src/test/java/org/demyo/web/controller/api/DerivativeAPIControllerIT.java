@@ -6,7 +6,9 @@ import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 
 import com.github.springtestdbunit.annotation.DatabaseOperation;
 import com.github.springtestdbunit.annotation.DatabaseSetup;
+import com.github.springtestdbunit.annotation.DatabaseTearDown;
 
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -51,6 +53,40 @@ class DerivativeAPIControllerIT extends AbstractModelAPIIT {
 				.andExpect(jsonPath("$[0].album.id").value(653))
 				.andExpect(jsonPath("$[0].total").doesNotExist())
 				.andExpect(jsonPath("$[0].artist").doesNotExist());
+	}
+
+	@Test
+	@DatabaseSetup(value = "universe-derivatives.xml", type = DatabaseOperation.INSERT)
+	@DatabaseTearDown(value = "universe-derivatives.xml", type = DatabaseOperation.DELETE)
+	void indexByUniverse() throws Exception {
+		mockMvc.perform(get("/api/universes/18/derivatives/count"))
+				.andExpect(status().isOk())
+				.andExpect(content().string("4"));
+
+		mockMvc.perform(post("/api/derivatives/index/filtered")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"universe\":18}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[*].id", containsInAnyOrder(9001, 9002, 9003, 9004)));
+
+		mockMvc.perform(post("/api/derivatives/index/filtered")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"universe\":18,\"type\":2,\"mode\":\"AND\"}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[*].id", containsInAnyOrder(9003, 9004)));
+	}
+
+	@Test
+	void universeWithoutDerivatives() throws Exception {
+		mockMvc.perform(get("/api/universes/18/derivatives/count"))
+				.andExpect(status().isOk())
+				.andExpect(content().string("0"));
+
+		mockMvc.perform(post("/api/derivatives/index/filtered")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"universe\":18}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$", hasSize(0)));
 	}
 
 	@Test
