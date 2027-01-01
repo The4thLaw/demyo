@@ -42,6 +42,8 @@ interface AlbumFilter extends AbstractModelFilter {
 }
 
 interface DerivativeFilter extends AbstractModelFilter {
+	/** The internal ID of the {@link Universe}. */
+	universe?: number
 	/** The internal ID of the {@link Series}. */
 	series?: number
 	/** The internal ID of the {@link Album}. */

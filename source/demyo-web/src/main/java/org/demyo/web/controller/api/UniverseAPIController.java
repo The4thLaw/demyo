@@ -16,6 +16,8 @@ import org.demyo.common.exception.DemyoException;
 import org.demyo.model.Album;
 import org.demyo.model.ModelView;
 import org.demyo.model.Universe;
+import org.demyo.model.filters.DerivativeFilter;
+import org.demyo.service.IDerivativeService;
 import org.demyo.service.IUniverseService;
 
 /**
@@ -25,16 +27,30 @@ import org.demyo.service.IUniverseService;
 @RequestMapping("/api/universes")
 public class UniverseAPIController extends AbstractModelAPIController<Universe> {
 	private final IUniverseService service;
+	private final IDerivativeService derivativeService;
 
 	/**
 	 * Creates the controller.
 	 *
 	 * @param service The service to manage the entries.
+	 * @param derivativeService The service to manage Derivatives.
 	 */
 	@Autowired
-	public UniverseAPIController(IUniverseService service) {
+	public UniverseAPIController(IUniverseService service, IDerivativeService derivativeService) {
 		super(service);
 		this.service = service;
+		this.derivativeService = derivativeService;
+	}
+
+	/**
+	 * Counts the Derivatives of the Albums and Series in a Universe.
+	 *
+	 * @param modelId The internal ID of the {@link Universe}
+	 * @return the count
+	 */
+	@GetMapping("/{modelId}/derivatives/count")
+	public long countDerivativesByUniverse(@PathVariable("modelId") long modelId) {
+		return derivativeService.countDerivativesByFilter(DerivativeFilter.forUniverse(modelId));
 	}
 
 	/**

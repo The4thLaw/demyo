@@ -66,6 +66,11 @@
 			<groupId>com.querydsl</groupId>
 			<artifactId>querydsl-core</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>com.querydsl</groupId>
+			<artifactId>querydsl-jpa</artifactId>
+			<classifier>jakarta</classifier>
+		</dependency>
 
 		<dependency>
 			<groupId>org.hibernate.orm</groupId>
