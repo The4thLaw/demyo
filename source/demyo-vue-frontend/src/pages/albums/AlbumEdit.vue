@@ -210,6 +210,12 @@
 					</v-col>
 					<v-col cols="12" md="4">
 						<v-text-field
+							v-model="album.originalPublicationDate" :label="$t('field.Album.originalPublicationDate')"
+							type="date"
+						/>
+					</v-col>
+					<v-col cols="12" md="4">
+						<v-text-field
 							v-model="album.isbn" :label="$t('field.Album.isbn')" :rules="rules.isbn"
 						/>
 					</v-col>

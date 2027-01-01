@@ -3,7 +3,7 @@
 import AlbumEdit from '@/pages/albums/AlbumEdit.vue'
 import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 
 vi.mock('vue-router', () => ({
@@ -48,6 +48,21 @@ describe('AlbumEdit.vue', () => {
 	it('Load the data', () => {
 		const html = wrapper.html()
 		expect(html).toMatch(/<input [^>]* value="[^"]*Jan 01 2024/)
+	})
+
+	it('Edits and clears the original publication date independently', async () => {
+		const original = wrapper.findAllComponents({ name: 'VTextField' })
+			.find(field => field.props('label') === 'field.Album.originalPublicationDate')
+		assert.isDefined(original)
+		const input = original.get('input[type="date"]')
+		wrapper.vm.album.currentEditionDate = '2023-12-01'
+		await input.setValue('1980-02-29')
+		expect(wrapper.vm.album.originalPublicationDate).toBe('1980-02-29')
+		expect(wrapper.vm.album.currentEditionDate).toBe('2023-12-01')
+
+		await input.setValue('')
+		expect(wrapper.vm.album.originalPublicationDate).toBeFalsy()
+		expect(wrapper.vm.album.currentEditionDate).toBe('2023-12-01')
 	})
 
 	it('Save the form', async () => {

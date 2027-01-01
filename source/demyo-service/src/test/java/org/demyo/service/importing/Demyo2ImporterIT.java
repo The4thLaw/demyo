@@ -260,6 +260,8 @@ class Demyo2ImporterIT extends AbstractServiceTest {
 				.hasPages(44)
 				.isNotMarkedAsFirstEdition();
 		assertThat(magohamoth.getSeries()).hasId(69L);
+		assertThat(magohamoth.getOriginalPublicationDate()).isInSameDayAs("1980-02-29");
+		assertThat(albumService.getByIdForView(988).getOriginalPublicationDate()).isNull();
 		assertThat(magohamoth.getFirstEditionDate()).isInSameDayAs("1994-10-01");
 		assertThat(magohamoth.getCurrentEditionDate()).isInSameDayAs("1996-10-01");
 		assertThat(magohamoth.getBinding()).hasId(1L);

@@ -147,6 +147,11 @@
 		>
 			<div v-if="hasDateOrIsbn" class="dem-fieldset">
 				<v-row>
+					<v-col v-if="originalPublicationDate" cols="12" md="4">
+						<FieldValue :label="$t('field.Album.originalPublicationDate')">
+							{{ $d(originalPublicationDate, 'long') }}
+						</FieldValue>
+					</v-col>
 					<v-col v-if="album.firstEditionDate" cols="12" md="4">
 						<FieldValue
 							v-if="album.currentEditionDate === album.firstEditionDate"
@@ -355,8 +360,11 @@ const sizeSpec = computed(() => {
 })
 const hasPhysicalData = computed(() => !!album.value.binding?.id || !!sizeSpec.value || !!album.value.pages)
 
+const originalPublicationDate = computed(() =>
+	album.value.originalPublicationDate ? new Date(album.value.originalPublicationDate + 'T00:00:00') : null)
+
 const hasDateOrIsbn = computed(() =>
-	!!album.value.firstEditionDate || !!album.value.currentEditionDate
+	!!originalPublicationDate.value || !!album.value.firstEditionDate || !!album.value.currentEditionDate
 	|| album.value.wishlist || !!album.value.acquisitionDate || !!album.value.isbn)
 
 const derivativeQuery = computed(() => {

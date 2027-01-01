@@ -51,6 +51,7 @@ interface Album extends AbstractPricedModel<AlbumPrice, Album>, Taxonomized {
     markedAsFirstEdition: boolean;
     number: number;
     numberSuffix: string;
+    originalPublicationDate: string;
     originalTitle: string;
     pages: number;
     priceList: AlbumPrice[];

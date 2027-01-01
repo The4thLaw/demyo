@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <library>
   <meta>
-    <version demyo="3.1.0-beta4" schema="21"/>
+    <version demyo="3.2.0-SNAPSHOT" schema="22"/>
     <counts albums="109" albums_prices="4" authors="41" bindings="3" book_types="4" borrowers="0" collections="36" derivatives="43" derivative_types="5" derivatives_prices="4" images="161" loan-history="0" publishers="7" series="14" sources="8" taxons="23"/>
   </meta>
   <images>
@@ -382,7 +382,7 @@
     </series>
   </series-list>
   <albums>
-    <album id="306" series_id="69" cycle="1" number="1.0" number_suffix="ré" title="L'Ivoire du Magohamoth" publisher_id="4" first_edition="1994-10-01" this_edition="1996-10-01" wishlist="false" binding_id="1" cover_id="302" comment="&lt;p&gt;Sample HTML description&lt;/p&gt;" height="320.0" width="230.0" pages="44" marked_as_first_edition="false" book_type_id="1">
+    <album id="306" series_id="69" cycle="1" number="1.0" number_suffix="ré" title="L'Ivoire du Magohamoth" publisher_id="4" original_publication="1980-02-29" first_edition="1994-10-01" this_edition="1996-10-01" wishlist="false" binding_id="1" cover_id="302" comment="&lt;p&gt;Sample HTML description&lt;/p&gt;" height="320.0" width="230.0" pages="44" marked_as_first_edition="false" book_type_id="1">
       <writers>
         <writer ref="120"/>
       </writers>
