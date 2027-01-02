@@ -89,6 +89,7 @@
 			:loading="albumsLoading"
 			:title="$t('page.Author.works', albumCount)"
 		>
+			<p v-if="roleSummary" class="mb-2">{{ roleSummary }}</p>
 			<AlbumTextList :albums="albums">
 				<template #default="slotProps">
 					{{ describeAuthor(slotProps.album) }}
@@ -189,7 +190,9 @@ const isBirthday = computed(() => {
 const country = useCountry(computed(() => author.value.country))
 
 const i18n = useI18n()
-function describeAuthor(album: Album): string {
+const roleSummary = computed(() => [...new Set(albums.value.flatMap(authorRoles))].join(', '))
+
+function authorRoles(album: Album): string[] {
 	const albumId = album.id
 	const qualifiers = []
 	if (works.value.asArtist.has(albumId)) {
@@ -211,6 +214,12 @@ function describeAuthor(album: Album): string {
 		qualifiers.push(i18n.t('page.Author.works.role.coverArtist'))
 	}
 
+	return qualifiers
+}
+
+function describeAuthor(album: Album): string {
+	const albumId = album.id
+	const qualifiers = authorRoles(album)
 	let pseudonym = ''
 	if (authorAlbums.value?.albumPseudonyms) {
 		const albumPseudonym = authorAlbums.value?.albumPseudonyms[`${albumId}`]
